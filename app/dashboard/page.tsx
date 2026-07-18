@@ -214,7 +214,7 @@ export default function CitizenDashboard() {
                         </span>
                       </div>
                       <p className="text-gray-700 mb-3">{complaint.ai_description}</p>
-                      <div className="flex gap-6 text-sm">
+                      <div className="flex gap-6 text-sm mb-2">
                         <div>
                           <span className="text-gray-600">Severity: </span>
                           <span className={`font-semibold ${getSeverityColor(complaint.severity)}`}>
@@ -236,6 +236,17 @@ export default function CitizenDashboard() {
                           </span>
                         </div>
                       </div>
+                      {complaint.updated_at !== complaint.created_at && (
+                        <div className="mt-2 flex items-center gap-2 text-sm">
+                          <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-semibold">
+                            ✓ Status Updated
+                          </span>
+                          <span className="text-gray-600">
+                            Last updated: {new Date(complaint.updated_at).toLocaleDateString()} at{' '}
+                            {new Date(complaint.updated_at).toLocaleTimeString()}
+                          </span>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
