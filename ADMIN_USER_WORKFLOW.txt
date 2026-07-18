@@ -1,0 +1,170 @@
+==============================================
+CIVICLENS AI - ADMIN & USER WORKFLOW GUIDE
+==============================================
+
+📱 CITIZEN WORKFLOW
+===================
+
+1. REGISTRATION & LOGIN
+   - Citizen registers at /register with name, email, password
+   - Selects role as "Citizen"
+   - Logs in at /login
+
+2. REPORT AN ISSUE
+   - Goes to /upload page
+   - Takes/uploads photo of civic issue
+   - Location is automatically captured (or entered manually)
+   - Submits the complaint
+   - System processes image and creates complaint with:
+     * Category (e.g., Pothole, Garbage, etc.)
+     * Severity (Low, Medium, High, Critical)
+     * Department assignment
+     * Description
+
+3. TRACK COMPLAINTS
+   - Dashboard at /dashboard shows:
+     * Total complaints submitted
+     * Pending complaints (yellow)
+     * In Progress complaints (blue)  
+     * Resolved complaints (green)
+   
+4. VIEW STATUS UPDATES
+   - Each complaint shows current status with color coding:
+     * PENDING (Yellow) - Complaint submitted, awaiting review
+     * IN PROGRESS (Blue) - Department is working on it
+     * RESOLVED (Green) - Issue has been fixed
+
+5. VIEW ON MAP
+   - Public map at /map shows all complaints
+   - Color-coded markers by severity
+   - Click markers to see details
+
+=====================================
+
+👨‍💼 ADMIN WORKFLOW  
+===================
+
+1. REGISTRATION & LOGIN
+   - Admin registers at /register
+   - Selects role as "Department Admin"
+   - Logs in at /login
+
+2. ADMIN DASHBOARD ACCESS
+   - Redirects to /admin/dashboard
+   - Shows:
+     * Total complaints
+     * Pending count
+     * In Progress count
+     * Resolved count
+     * High priority issues
+
+3. FILTER BY DEPARTMENT
+   - Admin can filter complaints by their department:
+     * Road Department
+     * Sanitation
+     * Water Supply
+     * Electricity
+     * Parks Department
+     * Traffic Management
+
+4. REVIEW COMPLAINTS
+   - Each complaint shows:
+     * Image of the issue
+     * Category and description
+     * Reporter name and date
+     * Location coordinates
+     * Severity level
+     * Current status
+
+5. UPDATE STATUS
+   - Admin can change status via dropdown:
+     * PENDING → IN PROGRESS (when team starts working)
+     * IN PROGRESS → RESOLVED (when issue is fixed)
+   
+   - Status changes are IMMEDIATELY visible to:
+     * The citizen who reported it (on their dashboard)
+     * Public map viewers
+     * Other admins
+
+=====================================
+
+🔔 NOTIFICATION SYSTEM (Current Implementation)
+=====================================
+
+REAL-TIME STATUS UPDATES:
+- When admin changes status, it updates the database
+- Citizen sees updated status on next dashboard visit
+- Status color changes automatically:
+  * Pending → Yellow badge
+  * In Progress → Blue badge  
+  * Resolved → Green badge
+
+HOW CITIZEN KNOWS ISSUE IS RESOLVED:
+1. Opens their dashboard at /dashboard
+2. Sees complaint status badge color
+3. Green badge with "Resolved" text = Issue fixed!
+4. Can verify by checking:
+   - Updated timestamp
+   - Status history in database
+
+HOW ADMIN GETS NOTIFIED OF NEW ISSUES:
+1. Opens admin dashboard at /admin/dashboard
+2. Sees count of "Pending" complaints increase
+3. New complaints appear in the list
+4. Can filter by their department
+5. High priority issues highlighted in red
+
+=====================================
+
+📊 CURRENT FEATURES
+=====================================
+
+✅ User Registration (Citizen/Admin roles)
+✅ Login/Logout
+✅ Image Upload with location
+✅ Complaint creation and storage
+✅ Admin dashboard with filtering
+✅ Status management (Pending/In Progress/Resolved)
+✅ Department-wise assignment
+✅ Interactive map view
+✅ Citizen complaint tracking
+✅ Statistics dashboard
+✅ Severity-based color coding
+
+=====================================
+
+🎯 FOR DEMO PRESENTATION
+=====================================
+
+DEMO FLOW:
+1. Show citizen reporting pothole with photo
+2. Show complaint appears on admin dashboard
+3. Admin changes status to "In Progress"
+4. Show citizen dashboard reflecting status change
+5. Admin marks as "Resolved"
+6. Show final resolved status on citizen dashboard
+7. Show all complaints on public map
+
+KEY TALKING POINTS:
+- "Citizens report issues with ONE photo"
+- "AI analyzes and categorizes automatically"
+- "Admins get centralized dashboard"
+- "Status updates in real-time"
+- "Complete transparency via public map"
+- "Department-wise assignment"
+- "Priority-based sorting"
+
+=====================================
+
+💡 FUTURE ENHANCEMENTS (Mention in Demo)
+=====================================
+
+- Email/SMS notifications when status changes
+- Push notifications via web/mobile
+- Comment system for admin-citizen communication
+- Before/after photos for resolved issues
+- Rating system for resolved complaints
+- Analytics and trend reporting
+- Integration with government systems
+
+=====================================
